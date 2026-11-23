@@ -96,7 +96,7 @@
                         <span class="icon">-</span>
                     </button>
                     <div class="accordion-content" style="max-height: 200px;">
-                        <p>En este primer encuentro nos cuentas con tranquilidad los hechos de su caso y revisamos juntos la documentación que los respalda. De este modo podemos valorar bien la situación, analizar las posibilidades reales y explicarle con claridad los pasos a seguir.</p>
+                        <p>En este primer encuentro nos cuenta con tranquilidad los hechos de su caso y revisamos juntos la documentación que los respalda. De este modo podemos valorar bien la situación, analizar las posibilidades reales y explicarle con claridad los pasos a seguir.</p>
                     </div>
                 </div>
 
@@ -171,14 +171,74 @@
             </div>
         </section>
 
-    <!-- PIE DE PÁGINA -->
+    <!-- PIE DE PÁGINA COMPLETO -->
     <footer class="footer">
-        <div class="footer-content">
-            <span>Buró Abogados</span>
-            <span>Aviso Legal</span>
-            <span>Política de Privacidad</span>
+        <div class="footer-grid">
+            <!-- Columna 1: Identidad -->
+            <div class="footer-col">
+                <h4 class="footer-logo">Buró Abogados</h4>
+                <p class="footer-desc">Asesoramiento jurídico claro, cercano y riguroso para particulares y empresas.</p>
+            </div>
+
+            <!-- Columna 2: Ubicación -->
+            <div class="footer-col">
+                <h5>Ubicación</h5>
+                <p>Calle Ejemplo, 12, Planta 2ª<br>11402 Jerez de la Frontera, Cádiz</p>
+                <p class="footer-hours">Lunes a Viernes: 9:30 – 14:00 | 17:00 – 20:00</p>
+            </div>
+
+            <!-- Columna 3: Contacto -->
+            <div class="footer-col">
+                <h5>Contacto</h5>
+                <p><a href="tel:+34956000000">Tel: +34 956 00 00 00</a></p>
+                <p><a href="mailto:info@buroabogados.es">info@buroabogados.es</a></p>
+            </div>
+        </div>
+
+        <!-- Barra inferior: Enlaces legales y créditos -->
+        <div class="footer-bottom">
+            <span>© 2026 Buró Abogados. Todos los derechos reservados.</span>
+            <div class="footer-links">
+                <button type="button" class="link-modal" data-modal="modalAvisoLegal">Aviso Legal</button>
+                <span>|</span>
+                <button type="button" class="link-modal" data-modal="modalPrivacidad">Política de Privacidad</button>
+                <span>|</span>
+                <a href="https://www.flaticon.es/iconos-gratis/abogado" title="abogado iconos" target="_blank" rel="noopener noreferrer">Iconos por justicon - Flaticon</a>
+            </div>
         </div>
     </footer>
+
+    <!-- MODAL: AVISO LEGAL -->
+    <div id="modalAvisoLegal" class="modal-overlay">
+        <div class="modal-box modal-legal">
+            <div class="modal-header-legal">
+                <h3>Aviso Legal</h3>
+                <button type="button" class="close-legal">&times;</button>
+            </div>
+            <div class="modal-body-legal">
+                <p><strong>1. Datos Identificativos (LSSI-CE):</strong> En cumplimiento con el deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, se informa que el titular de este sitio web es <strong>[Nombre del Titular o Sociedad]</strong>, con NIF/CIF <strong>[Número de NIF/CIF]</strong>, domicilio profesional en <strong>[Dirección completa]</strong> y correo electrónico de contacto <strong>info@buroabogados.es</strong>.</p>
+                <p><strong>2. Colegiación Profesional:</strong> Ejercicio profesional regulado bajo la colegiación en el Ilustre Colegio de Abogados de <strong>[Provincia]</strong> con número de colegiado <strong>[Número]</strong>.</p>
+                <p><strong>3. Propiedad Intelectual:</strong> Todos los contenidos, textos, diseño y estructura de este sitio web son titularidad del despacho o cuentan con las licencias correspondientes, quedando prohibida su reproducción sin autorización expresa.</p>
+                <p><strong>4. Limitación de Responsabilidad:</strong> La información contenida en esta web tiene carácter meramente orientativo y no constituye asesoramiento jurídico vinculante hasta la formalización de la correspondiente hoja de encargo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: POLÍTICA DE PRIVACIDAD -->
+    <div id="modalPrivacidad" class="modal-overlay">
+        <div class="modal-box modal-legal">
+            <div class="modal-header-legal">
+                <h3>Política de Privacidad</h3>
+                <button type="button" class="close-legal">&times;</button>
+            </div>
+            <div class="modal-body-legal">
+                <p><strong>1. Responsable del Tratamiento:</strong> De conformidad con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), le informamos que los datos personales facilitados a través de esta web serán tratados por <strong>[Nombre del Titular o Sociedad]</strong> con domicilio en <strong>[Dirección completa]</strong>.</p>
+                <p><strong>2. Finalidad del Tratamiento:</strong> Gestionar las solicitudes de cita previa, atender consultas iniciales y mantener la comunicación profesional derivada de la prestación de servicios jurídicos.</p>
+                <p><strong>3. Legitimación y Conservación:</strong> La base legal es el consentimiento expreso del interesado al solicitar contacto o cita, así como la aplicación de medidas precontractuales. Los datos se conservarán durante el tiempo necesario para atender su solicitud y cumplir con las obligaciones legales aplicables.</p>
+                <p><strong>4. Derechos del Usuario:</strong> Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando una comunicación escrita a <strong>info@buroabogados.es</strong>.</p>
+            </div>
+        </div>
+    </div>
 
     <!-- Script para los acordeones -->
     <script>
@@ -253,6 +313,29 @@
         cerrarModalExito.addEventListener('click', () => modalExito.classList.remove('show'));
         modalExito.addEventListener('click', (e) => {
             if (e.target === modalExito) modalExito.classList.remove('show');
+        });
+        
+        // Apertura de modales legales desde el footer
+        document.querySelectorAll('.link-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalId = btn.getAttribute('data-modal');
+                document.getElementById(modalId).classList.add('show');
+            });
+        });
+
+        // Cierre de modales legales con la X o haciendo clic fuera
+        document.querySelectorAll('.close-legal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.closest('.modal-overlay').classList.remove('show');
+            });
+        });
+
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('show');
+                }
+            });
         });
     </script>
 </body>
