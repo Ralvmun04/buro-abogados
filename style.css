@@ -31,35 +31,77 @@ h1, h2, h3, h4 {
 /* HERO SECTION */
 .hero-section {
     position: relative;
-    height: 85vh;
-    background: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 2rem 4rem;
+    min-height: 80vh; /* o 100vh si ocupa toda la pantalla */
+    background-image: url('buro-inicio2.jpeg'); /* cambia por tu ruta real */
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
 }
 
 .hero-overlay {
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.25);
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 29, 0.72) 0%,   /* arriba más oscuro para logo y menú */
+        rgba(20, 24, 29, 0.25) 35%,  /* centro deja ver bien la fachada */
+        rgba(20, 24, 29, 0.55) 100%  /* abajo oscuro para "Desliza para empezar" */
+    );
     z-index: 1;
 }
 
-.nav-bar, .hero-content {
+.nav-bar {
     position: relative;
     z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    padding: 1rem 2rem 1rem 1rem;
+    box-sizing: border-box;
 }
 
-.logo {
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-left: 0;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+
+.logo-text {
     color: #FFFFFF;
     font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    font-weight: bold;
-    letter-spacing: 2px;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .nav-bar {
+        padding: 0.85rem 1rem 0.85rem 0.5rem;
+    }
+
+    .logo-img {
+        height: 46px;
+        padding: 5px;
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+    }
 }
 
 .nav-links {
@@ -81,16 +123,22 @@ h1, h2, h3, h4 {
 }
 
 .hero-content {
-    justify-content: center;
-    padding-bottom: 2rem;
+    position: absolute;
+    bottom: 2rem;      /* siempre a 2rem del borde inferior */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
 }
 
 .scroll-hint {
     color: #FFFFFF;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
     font-size: 0.85rem;
-    letter-spacing: 1px;
     text-transform: uppercase;
-    opacity: 0.8;
 }
 
 /* INTRO SECTION */
@@ -120,17 +168,32 @@ h1, h2, h3, h4 {
     gap: 1rem;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+#contacto {
+    scroll-margin-top: 5rem; /* ajusta según la altura de tu barra de navegación */
+}
+
 .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 0.75rem 1.5rem;
     border-radius: 4px;
     font-size: 0.9rem;
     text-decoration: none;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .btn-primary {
     background-color: var(--accent-blue);
     color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -297,6 +360,49 @@ h1, h2, h3, h4 {
     font-weight: 600;
     margin-bottom: 0.5rem;
     color: var(--text-main);
+}
+
+.form-step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.form-step label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main, #2C2A29);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-color, #DCD7CE);
+    border-radius: 4px;
+    background-color: var(--card-bg, #FFFFFF);
+    color: var(--text-main, #2C2A29);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-input::placeholder {
+    color: var(--text-secondary, #706E6B);
+    opacity: 0.75;
+}
+
+.form-input:hover {
+    border-color: #B8B2A8;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-blue, #4A6B82);
+    background-color: #FBF9F5;
+    box-shadow: 0 0 0 3px rgba(232, 238, 243, 0.85);
 }
 
 .form-select {
